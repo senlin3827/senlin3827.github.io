@@ -40,22 +40,29 @@ document.write(`
 </div>
 `);
 
-// === 动态加载 Adsterra 广告 ===
-var adScript1 = document.createElement('script');
-adScript1.async = true;
-adScript1.setAttribute('data-cfasync', 'false');
-adScript1.src = 'https://bauval.org/21/fcec26b394de33bad7e95f937766820d';
-document.body.appendChild(adScript1);
+// === 动态加载 Adsterra 广告 (已加入防劫持隔离) ===
+var adIframe = document.createElement('iframe');
+adIframe.style.width = '100%';
+adIframe.style.height = '280px';
+adIframe.style.border = 'none';
+// 关键：沙盒权限，禁止劫持主页面
+adIframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+adIframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
 
-var adDiv = document.createElement('div');
-adDiv.id = 'container-fcec26b394de33bad7e95f937766820d';
-document.body.appendChild(adDiv);
+// 用 srcdoc 把广告代码塞进独立的容器里
+adIframe.srcdoc = `
+    <!DOCTYPE html>
+    <html>
+    <head><style>body{margin:0;padding:0;overflow:hidden;}</style></head>
+    <body>
+        <script async="async" data-cfasync="false" src="https://bauval.org/21/fcec26b394de33bad7e95f937766820d"><\/script>
+        <div id="container-fcec26b394de33bad7e95f937766820d"></div>
+        <script data-cfasync="false" src="https://bauval.org/14/0ed07f891aed8833556c6d7ef2664043"><\/script>
+    </body>
+    </html>
+`;
 
-var adScript2 = document.createElement('script');
-adScript2.async = true;
-adScript2.setAttribute('data-cfasync', 'false');
-adScript2.src = 'https://bauval.org/14/0ed07f891aed8833556c6d7ef2664043';
-document.body.appendChild(adScript2);
+document.body.appendChild(adIframe);
 
 // === 全站统一加载 百度统计 ===
 var _hmt = _hmt || [];
